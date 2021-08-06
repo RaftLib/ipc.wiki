@@ -11,20 +11,20 @@ auto *buffer = ipc::buffer::initialize( "thehandle"  );
 ```
 where the programmer creates a _buffer_ object that has the name "thehandle". 
 
-* each thread in each process should create a thread-local-storage (_TLS_) structure using this
+## each thread in each process should create a thread-local-storage (_TLS_) structure using this
 function and syntax:
 ```cpp
 ipc::buffer::get_tls_structure( buffer, thread_id );
 ```
 Each thread should have it's own _TLS_, these are opened for each thread within each process. 
 
-* the programmer creates a buffer object, then creates channels on top of that object, to create
+## the programmer creates a buffer object, then creates channels on top of that object, to create
 a single-producer, single consumer channel:
 ```cpp
 ipc::buffer::add_spsc_lf_channel( tls_producer, 
                                           channel_id_a )
 ```
-* once channels are created, memory can be allocated in each process. 
+## once channels are created, memory can be allocated in each process. 
 ```cpp
 int *output = 
    (int*) ipc::buffer::allocate_record( tls_producer, 
@@ -35,10 +35,10 @@ This memory is allocated dynamically from the shared memory heap. Memory can
 be allocated in any order from any channel. A return of _nullptr_ indicates
 that the buffer object is out of memory.
 
-* each channel is a single-producer, single-consumer lock-free queue that can be 
+## each channel is a single-producer, single-consumer lock-free queue that can be 
 multi-thread or multi-process. 
 
-* memory is sent and received from producers on a channel (e.g., **channel\_id\_a**). 
+## memory is sent and received from producers on a channel (e.g., **channel\_id\_a**). 
 As an example, a producer would
 ```cpp
 while( ipc::buffer::send_record(    tls_producer, 
