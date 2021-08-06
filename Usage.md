@@ -11,20 +11,23 @@ auto *buffer = ipc::buffer::initialize( "thehandle"  );
 ```
 where the programmer creates a _buffer_ object that has the name "thehandle". 
 
-## each thread in each process should create a thread-local-storage (_TLS_) structure using this
+## Per thread data structures
+Each thread in each process should create a thread-local-storage (_TLS_) structure using this
 function and syntax:
 ```cpp
 ipc::buffer::get_tls_structure( buffer, thread_id );
 ```
 Each thread should have it's own _TLS_, these are opened for each thread within each process. 
 
-## the programmer creates a buffer object, then creates channels on top of that object, to create
+## Creating channels
+The programmer creates a buffer object, then creates channels on top of that object, to create
 a single-producer, single consumer channel:
 ```cpp
 ipc::buffer::add_spsc_lf_channel( tls_producer, 
                                           channel_id_a )
 ```
-## once channels are created, memory can be allocated in each process. 
+## Allocating memory
+Once channels are created, memory can be allocated in each process. 
 ```cpp
 int *output = 
    (int*) ipc::buffer::allocate_record( tls_producer, 
@@ -38,7 +41,8 @@ that the buffer object is out of memory.
 ## each channel is a single-producer, single-consumer lock-free queue that can be 
 multi-thread or multi-process. 
 
-## memory is sent and received from producers on a channel (e.g., **channel\_id\_a**). 
+## Sending memory
+Memory is sent and received from producers on a channel (e.g., **channel\_id\_a**). 
 As an example, a producer would
 ```cpp
 while( ipc::buffer::send_record(    tls_producer, 
@@ -49,6 +53,7 @@ The ```while``` loop is needed because _send\_record_ can fail due to the lock_f
 connection. The **send\_record** function sends data from the producer on a channel to the waiting
 consumer on a channel. This is queued up within the buffer for the target to receive. 
 
+## Receiving data
 To receive data, a consumer would do:
 ```cpp
 while( ipc::buffer::receive_record(     tls_consumer, 
@@ -57,7 +62,7 @@ while( ipc::buffer::receive_record(     tls_consumer,
 ```
 where the consumer waits on data from the target channel and the given buffer registered with **tls\_consumer**. 
 
-## freeing data
+## Freeing data
 
 On either the producer or consumer side, freeing data back to the buffer
 is accomplished via ```ipc::buffer::free_record( tls, record )```
