@@ -46,8 +46,8 @@ Memory is sent and received from producers on a channel (e.g., **channel\_id\_a*
 As an example, a producer would
 ```cpp
 while( ipc::buffer::send_record(    tls_producer, 
-                                                channel_id_a, 
-                                                (void**)&output ) != ipc::tx_success );
+                                    channel_id_a, 
+                                    (void**)&output ) != ipc::tx_success );
 ```
 The ```while``` loop is needed because _send\_record_ can fail due to the lock_free point-to-point 
 connection. The **send\_record** function sends data from the producer on a channel to the waiting
