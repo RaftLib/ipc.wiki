@@ -1,5 +1,4 @@
 Welcome to the ipc wiki!
 
 
-- Usage
-- Syntax
+- [Usage](https://github.com/RaftLib/ipc/wiki/Usage)
