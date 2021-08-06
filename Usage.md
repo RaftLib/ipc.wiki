@@ -11,13 +11,17 @@ function and syntax:
 ```cpp
 ipc::buffer::get_tls_structure( buffer, thread_id );
 ```
-Each thread should have it's own _TLS_ 
+Each thread should have it's own _TLS_, these are opened for each thread within each process. 
+
 * the programmer creates a buffer object, then creates channels on top of that object, to create
-a channel:
+a single-producer, single consumer channel:
 ```cpp
 ipc::buffer::add_spsc_lf_channel( tls_producer, 
                                           channel_id_a )
 ```
 * once channels are created, memory can be allocated in each process. 
+```cpp
+
+```
 * each channel is a single-producer, single-consumer lock-free queue that can be 
 multi-thread or multi-process. 
