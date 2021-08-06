@@ -1,4 +1,9 @@
-# What is a buffer object
+# Generic usage
+This is a sketch on how to use the buffer. Eventually we'll finish the full documentation, until then, 
+this serves as a high-level on how to use this piece of software. The test cases and README documentation
+also serve as points of reference for syntax and behavior. 
+
+## What is a buffer object
 * a buffer object is a multi-channel, multi-process, multi-threaded dynamic allocator
 that allows the programmer to allocate an object, then create channels. 
 ```cpp
