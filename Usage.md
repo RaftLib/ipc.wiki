@@ -1,4 +1,4 @@
-# Generic usage
+# What is ipc::buffer and how to use
 This is a sketch on how to use the buffer. Eventually we'll finish the full documentation, until then, 
 this serves as a high-level on how to use this piece of software. The test cases and README documentation
 also serve as points of reference for syntax and behavior. 
