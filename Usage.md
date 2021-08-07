@@ -38,7 +38,7 @@ This memory is allocated dynamically from the shared memory heap. Memory can
 be allocated in any order from any channel. A return of _nullptr_ indicates
 that the buffer object is out of memory.
 
-## each channel is a single-producer, single-consumer lock-free queue that can be 
+Each channel is a single-producer, single-consumer lock-free queue that can be 
 multi-thread or multi-process. 
 
 ## Sending memory
